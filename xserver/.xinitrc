@@ -9,6 +9,11 @@ if [ -d "$xinitdir"/xinitrc.d ] ; then
 	unset f
 fi
 
+# Firefox defaults to the xdg-desktop-portal Inhibit API, which is a no-op
+# under dwm (portal-gtk forwards to GNOME's session manager). Use X directly
+# so video playback keeps the screen on.
+export MOZ_WAKE_LOCK_TYPE=XScreenSaver
+
 while true
 do
     xsetroot -name "$(dwmbar | tr '\n' ' ')"
